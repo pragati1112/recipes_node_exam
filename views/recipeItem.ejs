@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= recipe.title %> - Culinary Delights
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('partials/navbar', { user: user }) %>
+        <div class="container">
+            <div class="card">
+                <% if (recipe.image) { %>
+                    <img src="<%= recipe.image %>" alt="<%= recipe.title %>"
+                        style="max-height: 400px; object-fit: cover;">
+                    <% } %>
+                        <div class="card-body">
+                            <h1>
+                                <%= recipe.title %>
+                            </h1>
+                            <p><strong>By:</strong>
+                                <%= recipe.author ? recipe.author.username : 'Unknown' %>
+                            </p>
+
+                            <h3>Ingredients</h3>
+                            <p style="white-space: pre-line;">
+                                <%= recipe.ingredients %>
+                            </p>
+
+                            <h3>Instructions</h3>
+                            <p style="white-space: pre-line;">
+                                <%= recipe.instructions %>
+                            </p>
+
+                            <hr>
+
+                            <h3>Comments</h3>
+                            <!-- Add Comment -->
+                            <form action="/comments/<%= recipe._id %>" method="POST" style="margin-bottom: 2rem;">
+                                <div class="form-group">
+                                    <label for="content">Leave a comment:</label>
+                                    <textarea id="content" name="content" rows="3" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Post Comment</button>
+                            </form>
+
+            
+                        </div>
+            </div>
+        </div>
+</body>
+
+</html>

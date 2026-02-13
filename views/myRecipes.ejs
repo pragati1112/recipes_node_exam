@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Recipes - Culinary Delights</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('partials/navbar', { user: user }) %>
+        <div class="container">
+            <h1>My Recipes</h1>
+            <a href="/recipes/new" class="btn btn-primary" style="margin-bottom: 2rem;">Add New Recipe</a>
+            <div class="grid">
+                <% if (recipes.length===0) { %>
+                    <p>You haven't added any recipes yet.</p>
+                    <% } %>
+                        <% recipes.forEach(recipe=> { %>
+                            <div class="card">
+                                <% if (recipe.image) { %>
+                                    <img src="<%= recipe.image %>" alt="<%= recipe.title %>">
+                                    <% } else { %>
+                                        <img src="https://placehold.co/600x400?text=No+Image" alt="No Image">
+                                        <% } %>
+                                            <div class="card-body">
+                                                <h3>
+                                                    <%= recipe.title %>
+                                                </h3>
+                                                <div style="margin-top: 1rem;">
+                                                    <a href="/recipes/<%= recipe._id %>"
+                                                        class="btn btn-secondary">View</a>
+                                                    <a href="/recipes/<%= recipe._id %>/edit"
+                                                        class="btn btn-primary">Edit</a>
+                                                    <form action="/recipes/<%= recipe._id %>/delete" method="POST"
+                                                        style="display:inline;">
+                                                        <button type="submit" class="btn btn-danger"
+                                                            onclick="return confirm('Are you sure?');">Delete</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                            </div>
+                            <% }) %>
+            </div>
+        </div>
+</body>
+
+</html>

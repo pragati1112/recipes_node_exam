@@ -1,0 +1,15 @@
+<nav class="navbar">
+    <div class="brand">dairy Delights</div>
+    <div class="links">
+        <a href="/recipes">All Recipes</a>
+        <% if (user) { %>
+            <a href="/recipes/my-recipes">My Recipes</a>
+            <a href="/recipes/new">Add Recipe</a>
+            <span>Welcome, <%= user.username %>!</span>
+            <a href="/logout">Logout</a>
+        <% } else { %>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        <% } %>
+    </div>
+</nav>
